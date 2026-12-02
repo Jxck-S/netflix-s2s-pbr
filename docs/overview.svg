@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Overview: Site B sends Netflix app traffic through a VPN tunnel across the internet to Site A, which sends it to Netflix from the household's IP. Video and everything else go straight from Site B.</title>
+  <style>
+    .bg{fill:#ffffff}
+    .ink{fill:#0d1220}
+    .mute{fill:#525a6e}
+    .site{fill:#f4f6fb;stroke:#9aa6c2;stroke-width:2}
+    .home{fill:#eef2ff;stroke:#1240e0;stroke-width:2}
+    .inet{fill:#fafbfd;stroke:#9aa6c2;stroke-width:2;stroke-dasharray:4 5}
+    .nflx{fill:#fff4f4;stroke:#d23c3c;stroke-width:1.5}
+    .sub{fill:#ffffff;stroke:#c9a0a0;stroke-width:1.5}
+    .pipe{stroke:#1240e0;stroke-width:22;stroke-linecap:round;fill:none;opacity:.16}
+    .blue{stroke:#1240e0;stroke-width:3.5;fill:none}
+    .grey{stroke:#8b93a7;stroke-width:3.5;fill:none}
+    .tb{fill:#1240e0}.tgr{fill:#6b7390}.tr{fill:#b42318}
+    .ah-b{fill:#1240e0}.ah-gr{fill:#8b93a7}
+    .ok{fill:#08835a}
+    .h{font-size:22px;font-weight:600}
+    .t{font-size:15px}
+    .l{font-size:15px;font-weight:600}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#0d1117}.ink{fill:#e6edf3}.mute{fill:#9aa3b8}
+      .site{fill:#151b26;stroke:#4a5568}
+      .home{fill:#111c3d;stroke:#6f8dff}
+      .inet{fill:#10151d;stroke:#4a5568}
+      .nflx{fill:#2a1416;stroke:#e0605f}
+      .sub{fill:#0d1117;stroke:#7a4a4a}
+      .pipe{stroke:#6f8dff;opacity:.25}
+      .blue{stroke:#6f8dff}.grey{stroke:#6b7390}
+      .tb{fill:#8aa2ff}.tgr{fill:#9aa3b8}.tr{fill:#ff8a80}
+      .ah-b{fill:#6f8dff}.ah-gr{fill:#6b7390}
+      .ok{fill:#3fd39b}
+    }
+  </style>
+  <defs>
+    <marker id="ob" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="ah-b" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ogr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="ah-gr" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" width="1000" height="420"/>
+
+  <!-- Internet -->
+  <rect class="inet" x="250" y="16" width="500" height="390" rx="14"/>
+  <text class="ink h" x="500" y="48" text-anchor="middle">Internet</text>
+
+  <!-- Netflix inside the internet -->
+  <rect class="nflx" x="280" y="196" width="440" height="190" rx="10"/>
+  <text class="tr h" x="500" y="226" text-anchor="middle">Netflix</text>
+  <rect class="sub" x="298" y="242" width="196" height="126" rx="8"/>
+  <text class="ink l" x="396" y="270" text-anchor="middle">API / account</text>
+  <text class="mute t" x="396" y="292" text-anchor="middle">sees Site A's IP</text>
+  <text class="ok l" x="396" y="326" text-anchor="middle">✓ household</text>
+  <text class="ok l" x="396" y="346" text-anchor="middle">check passes</text>
+  <rect class="sub" x="506" y="242" width="196" height="126" rx="8"/>
+  <text class="ink l" x="604" y="270" text-anchor="middle">Video servers</text>
+  <text class="mute t" x="604" y="292" text-anchor="middle">Open Connect CDN</text>
+  <text class="mute t" x="604" y="318" text-anchor="middle">streams straight</text>
+  <text class="mute t" x="604" y="338" text-anchor="middle">to Site B</text>
+
+  <!-- tunnel through the internet (Site B -> Site A) -->
+  <path class="pipe" d="M768,110 L232,110"/>
+  <path class="blue" d="M778,110 L226,110" marker-end="url(#ob)"/>
+  <text class="mute t" x="500" y="88" text-anchor="middle">VPN tunnel (encrypted)</text>
+  <text class="tb l" x="500" y="146" text-anchor="middle">Netflix app/account traffic only</text>
+
+  <!-- Site A: household -->
+  <rect class="home" x="20" y="40" width="200" height="140" rx="10"/>
+  <text class="ink h" x="120" y="80" text-anchor="middle">Site A</text>
+  <text class="ink l" x="120" y="108" text-anchor="middle">your Netflix Household</text>
+  <text class="mute t" x="120" y="132" text-anchor="middle">set from the main TV here</text>
+
+  <!-- Site B: other location -->
+  <rect class="site" x="780" y="40" width="200" height="140" rx="10"/>
+  <text class="ink h" x="880" y="80" text-anchor="middle">Site B</text>
+  <text class="mute t" x="880" y="106" text-anchor="middle">second home, parents',</text>
+  <text class="mute t" x="880" y="126" text-anchor="middle">travel router…</text>
+  <text class="mute t" x="880" y="156" text-anchor="middle">TVs, phones, laptops</text>
+
+  <!-- Site A to Netflix API -->
+  <path class="blue" d="M120,180 L120,305 L294,305" marker-end="url(#ob)"/>
+  <text class="tb l" x="20" y="340">exits Site A's internet</text>
+  <text class="mute t" x="20" y="362">Netflix sees the household</text>
+
+  <!-- Site B direct: video + everything else -->
+  <path class="grey" d="M880,180 L880,305 L706,305" marker-end="url(#ogr)"/>
+  <text class="tgr l" x="980" y="340" text-anchor="end">video + everything else</text>
+  <text class="mute t" x="980" y="362" text-anchor="end">Site B's own internet</text>
+</svg>
