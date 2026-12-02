@@ -51,6 +51,27 @@ routing table for a WireGuard interface. No custom code needed.
 `match-subdomain=yes` and `address-list=`. Then: mangle `mark-routing` for `dst-address-list`, a routing
 table whose default goes via the WireGuard peer, and masquerade on the far side.
 
+## Ubiquiti UniFi gateways (UDM, UCG, UXG)
+
+*Untested.* UniFi Network has this built in. Under **Settings → Policy Table → Route** (Network 9.4+;
+older versions call it Traffic Routes), you can match **Domain Name** and send it through a **VPN client**
+interface. Point a UniFi WireGuard VPN client at a WireGuard server at the household (the router, a Pi,
+anything; see "What each side needs to be" in the README), and add the Netflix domains.
+
+- Clients must use the UniFi gateway for DNS. If they use a Pi-hole or AdGuard instead, the domain route never
+  sees their lookups unless those domains are forwarded to the gateway.
+- I couldn't confirm whether a domain rule also matches its subdomains. Check, or list the subdomains you see.
+- Policy routes over **Site Magic** site-to-site may not be supported. A WireGuard VPN client to the household
+  is the safer path.
+
+## Ubiquiti EdgeRouter (EdgeOS)
+
+*Untested.* EdgeOS's DNS forwarding is dnsmasq, so the OpenWrt approach carries over:
+`set service dns forwarding options ipset=/netflix.com/nflxext.com/.../NFLX` fills the firewall address-group
+`NFLX`. A `firewall modify` rule then sets `modify table` for that group, and a static route in that table points
+at the WireGuard interface. WireGuard itself comes from the community `wireguard-vyatta-ubnt` package.
+EdgeOS is no longer actively developed, so check for firmware quirks.
+
 ## Without the Python hook
 
 | Option | Catch |

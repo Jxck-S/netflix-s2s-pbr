@@ -73,7 +73,7 @@ Everything else at Site B keeps using its own WAN. Works on IPv4 **and** IPv6.
 
 I built it with **pfSense** at Site B (the side that decides what gets routed) and **OPNsense** at Site A
 (the side traffic exits from). The idea is not tied to either. See [docs/other-platforms.md](docs/other-platforms.md)
-for OPNsense, OpenWrt, Linux and MikroTik equivalents.
+for OPNsense, OpenWrt/GL.iNet, Ubiquiti (UniFi, EdgeRouter), Linux and MikroTik equivalents.
 
 ![Diagram: DNS learning loop on Site B fills pf tables; Netflix traffic is route-to'd over WireGuard to Site A and NATed out WAN A; everything else uses WAN B](docs/diagram.svg)
 
@@ -125,6 +125,17 @@ domains, edit `SUFFIXES` in both `pfsense/nflxhook.py` and `pfsense/nflx-pfd.py`
 video, but they only serve small images. The part that matters for the household check, the account and
 app-startup API (for example `appboot.*.netflix.com`), runs on **AWS**. Routing by domain picks up both and
 leaves the video behind.
+
+**Why not just route Netflix's IP ranges (its ASN, AS2906)?** It's the obvious first try, and it fails
+both ways:
+- **It misses the part that matters.** The account and app-startup API runs on Amazon's cloud, not on
+  Netflix's own network, so those calls still leave from the local connection and the household check still
+  sees the wrong location. Adding Amazon's ranges isn't an option either: that would send half the internet
+  through the tunnel.
+- **It catches what you don't want.** Netflix's own network is mostly video servers, and the artwork servers
+  even share address ranges with them, so the whole video stream would cross the tunnel.
+
+Only the DNS names tell the account traffic apart, which is why this setup learns the IPs from DNS.
 
 ### Video traffic (`nflxvideo.net`)
 
